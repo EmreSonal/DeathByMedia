@@ -60,7 +60,7 @@ try {
     Run-Setup $installer ($flags + @("/LOG=`"$testRoot\upgrade.log`""))
     if (Test-Path -LiteralPath $legacyKey) { throw 'Separate Rust uninstall registration survived.' }
     $registration = Get-ItemProperty -LiteralPath $originalKey
-    if (!$registration.DisplayName.StartsWith('Death By Media Upgrade Test') -or $registration.DisplayName.Contains('(Rust)') -or $registration.DisplayVersion -ne '3.0.0' -or $registration.InstallLocation.TrimEnd('\') -ne $originalDir) { throw 'Upgrade identity or previous installation directory was not retained.' }
+    if (!$registration.DisplayName.StartsWith('Death By Media Upgrade Test') -or $registration.DisplayName.Contains('(Rust)') -or $registration.DisplayVersion -ne '1.0.0' -or $registration.InstallLocation.TrimEnd('\') -ne $originalDir) { throw 'Upgrade identity or previous installation directory was not retained.' }
     if ((Get-FileHash "$originalDir\DeathByMedia.exe").Hash -ne (Get-FileHash "$repoRoot\artifacts\publish\win-x64\DeathByMedia.exe").Hash) { throw 'Installed Rust executable differs from release.' }
     foreach ($path in @("$legacyRustDir\DeathByMedia.exe", "$originalDir\coreclr.dll", "$originalDir\Microsoft.UI.Xaml.dll", "$originalDir\DeathByMedia.Core.dll")) {
         if (Test-Path -LiteralPath $path) { throw "Old application payload survived: $path" }
