@@ -1,0 +1,8 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Build Rust app", "type": "shell", "command": ". ./scripts/Use-Rust.ps1; cargo build --locked", "problemMatcher": "$rustc", "group": "build" },
+    { "label": "Test Rust app", "type": "shell", "command": ". ./scripts/Use-Rust.ps1; cargo test --locked", "problemMatcher": "$rustc", "group": "test" },
+    { "label": "Build EXE installer", "type": "process", "command": "powershell", "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "scripts/Build.ps1"], "problemMatcher": "$rustc" }
+  ]
+}

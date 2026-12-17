@@ -1,0 +1,32 @@
+[package]
+name = "death-by-media"
+version = "3.0.0"
+edition = "2024"
+license = "MIT"
+description = "Rust desktop media converter with a persistent serial queue"
+
+[lib]
+name = "death_by_media"
+path = "src/lib.rs"
+
+[[bin]]
+name = "DeathByMedia"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", features = ["serde"] }
+eframe = { version = "0.31.1", default-features = false, features = ["default_fonts", "glow", "x11", "wayland"] }
+fs2 = "0.4"
+image = { version = "0.25", default-features = false, features = ["png"] }
+rfd = "0.15.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
+url = "2"
+uuid = { version = "1", features = ["v4", "serde"] }
+
+[profile.release]
+lto = "thin"
+strip = true
+
