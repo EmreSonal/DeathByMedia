@@ -41,7 +41,7 @@ try {
         if (!(Test-Path -LiteralPath $compiler)) { throw 'Run scripts\Get-Dependencies.ps1 -IncludeInstaller first.' }
         & $compiler /Q "/DPublishDir=$publish" "/DOutputDir=$repoRoot\outputs" installer\DeathByMedia.iss
         if ($LASTEXITCODE) { throw 'Installer compilation failed.' }
-        $installer = Join-Path $repoRoot 'outputs\DeathByMedia-Setup-3.0.0-win-x64.exe'
+        $installer = Join-Path $repoRoot 'outputs\DeathByMedia-Setup-1.0.0-win-x64.exe'
         "$((Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash.ToLowerInvariant())  $([IO.Path]::GetFileName($installer))" | Set-Content outputs\SHA256SUMS.txt -Encoding ascii
     }
     Write-Host "Rust app: $publish\DeathByMedia.exe"

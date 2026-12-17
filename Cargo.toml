@@ -1,6 +1,6 @@
 [package]
 name = "death-by-media"
-version = "3.0.0"
+version = "1.0.0"
 edition = "2024"
 license = "MIT"
 description = "Rust desktop media converter with a persistent serial queue"

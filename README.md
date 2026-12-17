@@ -75,4 +75,4 @@ The interface is dense and editor-like, modeled on GPUI and Zed. It uses graphit
 
 The application code is MIT licensed. FFmpeg (GPL), yt-dlp, Deno and the Rust dependencies keep their own licenses. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for versions, sources and what redistribution requires.
 
-Earlier versions of Death By Media, built with Electron, are in the archived [DeathByMedia-Electron](https://github.com/EmreSonal/DeathByMedia-Electron) repository.
+Earlier versions of Death By Media, built with Electron, are in the archived [DeathByMedia-Legacy-](https://github.com/EmreSonal/DeathByMedia-Legacy-) repository.
